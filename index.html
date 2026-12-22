@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>devnull-red | Inicio</title>
+  <meta name="description" content="Portafolio de ciberseguridad de devnull-red." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <img src="assets/kali-dragon.png" alt="" aria-hidden="true" class="dragon-watermark" />
+  <canvas id="netCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="assets/kali-dragon.png" alt="Logo" class="brand-logo" />
+      <span><span class="red">&gt;_</span> devnull-red</span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="arsenal.html">Arsenal</a>
+      <a href="proyectos.html">Proyectos</a>
+      <a href="writeups.html">Writeups</a>
+      <a href="terminal.html">Terminal</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <button id="openUploadBtn" class="btn-mini" type="button">+ Subir entrada</button>
+  </header>
+
+  <main class="container page-main">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>SEC-OPS // PORTFOLIO &amp; LAB ARCHIVE</span>
+        </div>
+        <h1>devnull-red<span class="cursor" aria-hidden="true">▌</span></h1>
+        <p class="hero-sub">Ciberseguridad • Pentesting • Linux • Desarrollo Web</p>
+        <p class="hero-desc">
+          Archivo técnico multipágina para documentar <strong>writeups de CTF</strong>, <strong>herramientas propias</strong>, <strong>laboratorios de red</strong> y proyectos publicados en <strong>devnull-red.github.io</strong>. Cada sección del menú abre su propia página <code>.html</code> independiente.
+        </p>
+        <div class="hero-actions">
+          <a href="proyectos.html" class="btn btn-primary">Explorar Proyectos</a>
+          <a href="terminal.html" class="btn btn-outline">Abrir Consola</a>
+          <a href="https://github.com/devnull-red" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><strong id="statProjects">0</strong><span>Proyectos</span></div>
+          <div class="stat"><strong id="statWriteups">0</strong><span>Writeups / Labs</span></div>
+          <div class="stat"><strong id="statTools">0</strong><span>Herramientas</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="dragon-frame">
+          <img src="assets/kali-dragon.png" alt="Dragón Kali Linux en rojo" class="dragon-img" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year">2026</span> <strong>devnull-red</strong> — Cybersecurity Portfolio</span>
+    <span class="muted">GitHub Pages Ready • <a href="https://devnull-red.github.io">devnull-red.github.io</a></span>
+  </footer>
+
+  <!-- MODAL: SUBIR NUEVA ENTRADA -->
+  <div id="uploadModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="uploadTitle">Subir nueva entrada al portafolio</h3>
+        <button id="closeUploadBtn" class="icon-btn" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <p class="modal-note">
+        Se guarda al instante en tu navegador (<code>localStorage</code>). Para publicarlo para todos en GitHub Pages, pulsa <strong>Exportar data.js</strong> en Proyectos o Writeups y reemplaza <code>data.js</code> en tu repositorio.
+      </p>
+      <form id="entryForm" class="form-grid">
+        <label>
+          Tipo
+          <select id="entryType" required>
+            <option value="project">Proyecto / Herramienta</option>
+            <option value="writeup">Writeup / Lab / CTF</option>
+          </select>
+        </label>
+        <label>
+          Título
+          <input id="entryTitle" type="text" required placeholder="Ej. Escáner de puertos en Python" />
+        </label>
+        <label id="catLabel">
+          Categoría
+          <select id="entryCat">
+            <option value="Red Team">Red Team</option>
+            <option value="Herramienta">Herramienta</option>
+            <option value="Web">Web</option>
+          </select>
+        </label>
+        <label id="diffLabel" hidden>
+          Dificultad
+          <select id="entryDiff">
+            <option value="Fácil">Fácil</option>
+            <option value="Media">Media</option>
+            <option value="Difícil">Difícil</option>
+          </select>
+        </label>
+        <label>
+          Plataforma / Subtítulo
+          <input id="entryPlatform" type="text" placeholder="Ej. Hack The Box / TryHackMe / Propio" />
+        </label>
+        <label>
+          Tecnologías (separadas por coma)
+          <input id="entryTags" type="text" placeholder="Ej. Python, Nmap, Linux" />
+        </label>
+        <label class="full">
+          Enlace (GitHub, repo, PDF o demo)
+          <input id="entryUrl" type="url" placeholder="https://github.com/devnull-red/..." />
+        </label>
+        <label class="full">
+          Resumen / Descripción
+          <textarea id="entrySummary" rows="3" required placeholder="Explica qué hace, qué aprendiste o cómo se ejecuta."></textarea>
+        </label>
+        <label class="full">
+          Notas técnicas / Comandos (opcional)
+          <textarea id="entryNotes" rows="3" placeholder="nmap -sC -sV -oN scan.txt 10.10.10.10"></textarea>
+        </label>
+        <div class="modal-actions full">
+          <button type="button" id="cancelUploadBtn" class="btn btn-outline">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar entrada</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALLE -->
+  <div id="detailModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span id="detailBadge" class="chip"></span>
+          <h3 id="detailTitle" style="margin-top:6px;"></h3>
+        </div>
+        <button id="closeDetailBtn" class="icon-btn" type="button" aria-label="Cerrar">×</button>
+      </div>
+      <p id="detailMeta" class="modal-note"></p>
+      <p id="detailSummary" style="margin-bottom:14px; color:#e5e7eb;"></p>
+      <pre id="detailNotes" class="code-box"></pre>
+      <div id="detailTags" class="pills" style="margin-top:14px;"></div>
+      <div class="modal-actions" style="margin-top:18px;">
+        <a id="detailLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">Abrir enlace externo</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
